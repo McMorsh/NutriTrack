@@ -25,13 +25,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.github.mcmorsh.nutritrack.data.local.SupplementEntity
 import io.github.mcmorsh.nutritrack.data.sample.sampleArticles
 import io.github.mcmorsh.nutritrack.ui.components.ArticleCard
 import io.github.mcmorsh.nutritrack.ui.components.NutriCard
 
 
 @Composable
-fun HomeScreen(onAddClick: () -> Unit, onProfileClick: () -> Unit) {
+fun HomeScreen(supplements: List<SupplementEntity>, onAddClick: () -> Unit, onProfileClick: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -108,34 +109,58 @@ fun HomeScreen(onAddClick: () -> Unit, onProfileClick: () -> Unit) {
                 )
             }
 
-            // Empty state of nutri
-            item {
-                NutriCard() {
-                    Text(
-                        text = "Пока ничего не добавлено",
-                        style = MaterialTheme.typography.titleMedium
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = "Добавь свои добавки, чтобвы вести учет приема и отслеживать регулярность.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Button(onClick = onAddClick) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = null
+            if (supplements.isEmpty()) {
+                item {
+                    NutriCard() {
+                        Text(
+                            text = "Пока ничего не добавлено",
+                            style = MaterialTheme.typography.titleMedium
                         )
 
-                        Spacer(modifier = Modifier.height(0.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                        Text("Добавить добавку")
+                        Text(
+                            text = "Добавь свои добавки, чтобвы вести учет приема и отслеживать регулярность.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Button(onClick = onAddClick) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = null
+                            )
+
+                            Spacer(modifier = Modifier.height(0.dp))
+
+                            Text("Добавить добавку")
+                        }
                     }
+                }
+            } else {
+                items(supplements){ supplement ->
+                    NutriCard() {
+                        Text(
+                            text = supplement.name,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Text(
+                            text = "${supplement.amount} ${supplement.unit}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        Text(
+                            text = supplement.category,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
                 }
             }
 
